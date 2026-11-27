@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\raggedbottom
+\widowpenalty=7000 \clubpenalty=7000
+\hypersetup{pdftitle={The generalized two-slope theorem for the one-row infinite group problem}}
+\begin{document}
+\begin{center}\vspace*{.2em}
+{\LARGE\bfseries The generalized two-slope theorem for the one-row infinite group problem\par}
+\end{center}
+\begin{abstract}
+Let \(\pi\) be a minimal valid function for the one-row infinite group problem. If \(\pi\) is absolutely continuous and its derivative takes at most two values almost everywhere, then \(\pi\) is extreme. This proves the generalized two-slope conjecture of Basu, Hildebrand and Köppe. For a midpoint decomposition \(\pi=(u+v)/2\), the one-sided slopes at the origin bound all derivatives of the summands. On each of the two measurable slope sets of \(\pi\), equality of the averages forces equality in the corresponding bound for each summand. Consequently \(u(x)=k\pi(x)+dx\), and the values at \(1\) and at the right-hand side determine \(k\) and \(d\).
+\end{abstract}
+
+\section{Two slopes almost everywhere}
+
+Fix \(f\in(0,1)\). A finite list \(x_1,\ldots,x_m\) of real numbers represents a feasible point of the one-row infinite group problem when \(\sum_i x_i\in f+\Z\). In the normalized nonnegative formulation, a valid function \(g\colon\R\to\R_+\) satisfies \(\sum_i g(x_i)\ge1\) for every feasible list. Minimality refers to the pointwise order on valid functions. A valid function is extreme if every representation as the midpoint of two valid functions has both summands equal to it.
+
+The two-slope theorem of Gomory and Johnson concerns piecewise linear minimal functions \cite{gj}. Basu, Hildebrand and Köppe asked whether the same conclusion holds for an absolutely continuous function whose derivative takes just two values off a null set \cite[Conjecture 2.18]{bhk}. The slope sets may then have no intervals on which a linear piece can be followed. The bounds on difference quotients at the origin continue to apply. We use equality in those bounds at almost every point of the two slope sets.
+
+\begin{theorem}\label{main}
+Let \(\pi\) be minimal and absolutely continuous on every compact interval. Suppose there are \(a,b\in\R\) such that \(\pi'(x)\in\{a,b\}\) for almost every \(x\in\R\). Then \(\pi\) is extreme.
+\end{theorem}
+
+The argument also identifies the freedom in a summand before the last two normalization equations are imposed. A Lipschitz subadditive summand has two allowable endpoint derivatives. Both are determined by its one-sided slopes at zero. Matching them to \(a\) and \(b\) expresses the summand's derivative as an affine function of \(\pi'\).
+
+\section{Slopes of a subadditive summand}
+
+We record the consequences of minimality used in the proof. If \(h\) is minimal, then
+\begin{equation}\label{min}
+ h(z)=0\ (z\in\Z),\qquad h(f)=1,\qquad
+ h(x+y)\le h(x)+h(y).
+\end{equation}
+For the first assertion set the value at \(z\) to zero. Removing every copy of \(z\) from a feasible list preserves feasibility, so the modified function is valid. For the second, the singleton \(f\) gives \(h(f)\ge1\). Truncating that value to one preserves validity by nonnegativity. For the third assertion, if \(h(x+y)>h(x)+h(y)\), lower \(h(x+y)\) to the right-hand side. Replacing every occurrence of \(x+y\) in the original list by \(x,y\) verifies validity of the lower function. Minimality excludes all three strict decreases. In particular \(h\) is periodic, by subadditivity and its values at \(1,-1\).
+
+Suppose \(\pi=(u+v)/2\) with \(u,v\) valid. Both are minimal. For example, replacing \(u\) by a strictly smaller valid function would give a valid midpoint strictly below \(\pi\). Thus \eqref{min} holds for both summands. By absolute continuity and the integral formula for increments, \(\pi\) is globally \(K\)-Lipschitz for \(K=\max(|a|,|b|)\). Nonnegativity and \(\pi(0)=0\) give
+\[
+  0\le u(t),v(t)\le2\pi(t)\le2K|t|.
+\]
+Subadditivity now gives \(u(x)-u(y)\le u(x-y)\le2K|x-y|\), and interchanging \(x,y\) gives the other inequality. Both summands are therefore Lipschitz, differentiable almost everywhere, and absolutely continuous on each compact interval.
+
+For a Lipschitz subadditive \(h\) with \(h(0)=0\), define
+\[
+ B_h=\sup_{t>0}\frac{h(t)}t,\qquad
+ A_h=-\sup_{t>0}\frac{h(-t)}t .
+\]
+The following one-sided slope bounds are classical \cite[Lemmas 2.3--2.4]{gj}. The limit statement explains why each endpoint is additive under taking midpoints.
+
+\begin{lemma}\label{origin}
+The limits of \(h(s)/s\) from the right and left at zero are \(B_h\) and \(A_h\), respectively. For \(x<y\),
+\[
+  A_h\le\frac{h(y)-h(x)}{y-x}\le B_h .
+\]
+\end{lemma}
+\begin{proof}
+Let \(L\) be a Lipschitz constant. Fix \(t>0\), and write \(t=ns+r\), \(0\le r<s\), for \(s>0\). Subadditivity and \(h(r)\le Lr\) give
+\[
+ h(t)\le n h(s)+Lr
+       = t\,\frac{h(s)}s+r\left(L-\frac{h(s)}s\right)
+       \le t\,\frac{h(s)}s+2Ls .
+\]
+Taking the lower limit as \(s\downarrow0\) and then the supremum over \(t\) proves the right limit. Applying it to \(t\mapsto h(-t)\) proves the left limit. The two increment bounds follow from
+\(-h(x-y)\le h(y)-h(x)\le h(y-x)\).
+\end{proof}
+
+\section{Equality on the two slope sets}
+
+Relabel the slopes so \(a\le b\). An almost everywhere constant derivative would imply \(\pi(t)=ct\), by absolute continuity and \(\pi(0)=0\). The equations \(\pi(1)=0\) and \(\pi(f)=1\) exclude this case. Thus \(a<b\), and both slope sets have positive measure.
+
+\begin{lemma}\label{ends}
+For a valid decomposition \(\pi=(u+v)/2\) as above,
+\[
+ A_\pi=a=\tfrac12(A_u+A_v),\qquad
+ B_\pi=b=\tfrac12(B_u+B_v).
+\]
+At almost every point where \(\pi'=a\) one has \(u'=A_u\) and \(v'=A_v\). At almost every point where \(\pi'=b\) one has \(u'=B_u\) and \(v'=B_v\).
+\end{lemma}
+\begin{proof}
+Integrating \(a\le\pi'\le b\) between \(0\) and \(t\), for both signs of \(t\), places the one-sided quotients between \(a\) and \(b\). Thus \(B_\pi\le b\) and \(A_\pi\ge a\). Lemma~\ref{origin} bounds every existing derivative by \(A_\pi,B_\pi\). Since both values occur as derivatives, equality holds at both endpoints. The limits in Lemma~\ref{origin} commute with the midpoint identity, giving the asserted averages.
+
+Discard the null set where one of the three derivatives fails to exist or the two-slope hypothesis fails. At a point with \(\pi'=a\), we have
+\[
+   (u'-A_u)+(v'-A_v)=2a-(A_u+A_v)=0 .
+\]
+Both terms are nonnegative by Lemma~\ref{origin}. Hence they are individually zero. At a point with \(\pi'=b\), apply the same argument to \(B_u-u'\) and \(B_v-v'\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set \(k=(B_u-A_u)/(b-a)\) and \(d=A_u-ka\). The affine map \(s\mapsto ks+d\) takes \(a\) to \(A_u\) and \(b\) to \(B_u\). Lemma~\ref{ends} gives \(u'=k\pi'+d\) almost everywhere. Absolute continuity and the common value zero at the origin give \(u(t)=k\pi(t)+dt\) for every \(t\). Evaluating at \(t=1\) gives \(d=0\). Evaluating at \(t=f\) then gives \(k=1\). Thus \(u=\pi\), and the midpoint identity gives \(v=\pi\).
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bhk} A. Basu, R. Hildebrand and M. Köppe. \href{https://arxiv.org/abs/1410.8584}{Light on the infinite group relaxation}. arXiv:1410.8584, Conjecture 2.18.
+
+\bibitem{gj} R. E. Gomory and E. L. Johnson. \href{https://doi.org/10.1007/BF01585008}{Some continuous functions related to corner polyhedra, II}. \emph{Math. Programming} 3 (1972), 359--389.
+\end{thebibliography}
+\end{document}

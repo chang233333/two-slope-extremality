@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use these results, please cite the preprint.
+title: The generalized two-slope theorem for the one-row infinite group problem
+authors:
+- family-names: SMC
+keywords:
+- integer-programming
+- mathematical-optimization
+- gomory-johnson
+- infinite-group-problem
+- two-slope-theorem
+- extreme-functions
+- cutting-planes
+- lean4
+- formal-mathematics
+preferred-citation:
+  type: unpublished
+  title: The generalized two-slope theorem for the one-row infinite group problem
+  authors:
+  - family-names: SMC
+  year: 2026
+  notes: Preprint
